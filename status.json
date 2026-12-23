@@ -1,4 +1,245 @@
 {
-  "last_run": "Waiting for first sync...",
-  "items": []
+  "last_update": "2026-12-23 17:23:27",
+  "services": [
+    {
+      "Group": "CardModule",
+      "Service": "POS Notifications Requests - Current Day",
+      "Status": "INFO",
+      "Count": 7000,
+      "Period": "Current day",
+      "Description": "Informational metric showing the total POS notification requests received during the current day. No alert threshold.",
+      "Duration (s)": 0.02,
+      "Checked At": "2026-12-23 17:21:48"
+    },
+    {
+      "Group": "CardModule",
+      "Service": "POS Notifications Requests - Last 7 Days",
+      "Status": "OK",
+      "Count": 67001,
+      "Period": "Last 7 days",
+      "Description": "WARNING if total POS notification requests during the last 7 calendar days are below 7000. Otherwise OK.",
+      "Duration (s)": 0.03,
+      "Checked At": "2026-12-23 17:21:48"
+    },
+    {
+      "Group": "CardModule",
+      "Service": "POS Close Day Notifications Errors - Current Day",
+      "Status": "CHECK",
+      "Count": 11,
+      "Period": "Current day",
+      "Description": "POS close day notification errors for the current day.",
+      "Duration (s)": 0.0,
+      "Checked At": "2026-12-23 17:21:48"
+    },
+    {
+      "Group": "CardModule",
+      "Service": "Duplicate POS Transactions - Last 7 Days",
+      "Status": "CHECK",
+      "Count": 5,
+      "Period": "Last 7 days",
+      "Description": "Duplicate POS transactions detected in the last 7 days.",
+      "Duration (s)": 0.34,
+      "Checked At": "2026-12-23 17:21:48"
+    },
+    {
+      "Group": "CardModule",
+      "Service": "Duplicate POS Notifications - Last 7 Days",
+      "Status": "CHECK",
+      "Count": 4,
+      "Period": "Last 7 days",
+      "Description": "Duplicate POS notifications detected in the last 7 days.",
+      "Duration (s)": 0.02,
+      "Checked At": "2026-12-23 17:21:48"
+    },
+    {
+      "Group": "CardModule",
+      "Service": "Duplicate ATM Transactions - Last 7 Days",
+      "Status": "OK",
+      "Count": 0,
+      "Period": "Last 7 days",
+      "Description": "Duplicate ATM transactions detected in the last 7 days.",
+      "Duration (s)": 0.01,
+      "Checked At": "2026-12-23 17:21:48"
+    },
+    {
+      "Group": "CardModule",
+      "Service": "Duplicate POS Transfers (Current Date)",
+      "Status": "CHECK",
+      "Count": 1,
+      "Period": "Current date",
+      "Description": "POS transactions with transfers duplicated on the current date.",
+      "Duration (s)": 0.38,
+      "Checked At": "2026-12-23 17:21:48"
+    },
+    {
+      "Group": "CardModule",
+      "Service": "Failed POS Notifications - Daily",
+      "Status": "OK",
+      "Count": 0,
+      "Period": "Current day",
+      "Description": "Failed POS notifications with ProcessState = 2 in current and archived tables for the current day.",
+      "Duration (s)": 0.02,
+      "Checked At": "2026-12-23 17:21:49"
+    },
+    {
+      "Group": "CardModule",
+      "Service": "Failed POS Notifications - Monthly",
+      "Status": "CHECK",
+      "Count": 165,
+      "Period": "Current month",
+      "Description": "Failed POS notifications with ProcessState = 2 in current and archived tables for the current month.",
+      "Duration (s)": 0.08,
+      "Checked At": "2026-12-23 17:21:49"
+    },
+    {
+      "Group": "CardModule",
+      "Service": "MPCS Failed POS Transactions - Daily",
+      "Status": "OK",
+      "Count": 0,
+      "Period": "Current day",
+      "Description": "MPCS failed POS transactions for the current day.",
+      "Duration (s)": 0.08,
+      "Checked At": "2026-12-23 17:21:49"
+    },
+    {
+      "Group": "CardModule",
+      "Service": "MPCS Failed POS Transactions - Monthly",
+      "Status": "CHECK",
+      "Count": 6,
+      "Period": "Current month",
+      "Description": "MPCS failed POS transactions for the current month.",
+      "Duration (s)": 0.09,
+      "Checked At": "2026-12-23 17:21:49"
+    },
+    {
+      "Group": "CardModule",
+      "Service": "MPCS Failed ATM Transactions - Daily",
+      "Status": "OK",
+      "Count": 0,
+      "Period": "Current day",
+      "Description": "MPCS failed ATM transactions for the current day.",
+      "Duration (s)": 0.01,
+      "Checked At": "2026-12-23 17:21:49"
+    },
+    {
+      "Group": "CardModule",
+      "Service": "MPCS Failed ATM Transactions - Monthly",
+      "Status": "CHECK",
+      "Count": 1,
+      "Period": "Current month",
+      "Description": "MPCS failed ATM transactions for the current month.",
+      "Duration (s)": 0.01,
+      "Checked At": "2026-12-23 17:21:49"
+    },
+    {
+      "Group": "CardModule",
+      "Service": "Failed POS Transfers Not Found - Daily",
+      "Status": "OK",
+      "Count": 0,
+      "Period": "Current day",
+      "Description": "Failed POS transfers not found in CredoBnk.card.Transfers with matching TransUniqCode and TransferTypeId.",
+      "Duration (s)": 47.1,
+      "Checked At": "2026-12-23 17:21:49"
+    },
+    {
+      "Group": "CardModule",
+      "Service": "Failed POS Transfers Not Found - Monthly",
+      "Status": "CHECK",
+      "Count": 535,
+      "Period": "Current month",
+      "Description": "Failed POS transfers not found in CredoBnk.card.Transfers with matching TransUniqCode and TransferTypeId.",
+      "Duration (s)": 49.85,
+      "Checked At": "2026-12-23 17:22:36"
+    },
+    {
+      "Group": "CardModule",
+      "Service": "Failed Merchant SMS - Current Day",
+      "Status": "CHECK",
+      "Count": 25,
+      "Period": "Current day",
+      "Description": "Failed merchant SMS attempts during the current day (DateCreated adjusted by -1 hour for sending time).",
+      "Duration (s)": 0.01,
+      "Checked At": "2026-12-23 17:23:26"
+    },
+    {
+      "Group": "CardModule",
+      "Service": "Failed Merchant SMS - Current Month",
+      "Status": "CHECK",
+      "Count": 1095,
+      "Period": "Current month",
+      "Description": "Failed merchant SMS attempts during the current month (DateCreated adjusted by -1 hour for sending time).",
+      "Duration (s)": 0.56,
+      "Checked At": "2026-12-23 17:23:26"
+    },
+    {
+      "Group": "Monthly SMS",
+      "Service": "POS Terminal Monthly Debt SMS",
+      "Status": "OK",
+      "Count": 309,
+      "Period": "Monthly - day 5",
+      "Description": "Checks SMS records created on the 5th day of the current month. SMSId = 10081.",
+      "Duration (s)": 0.0,
+      "Checked At": "2026-12-23 17:23:26"
+    },
+    {
+      "Group": "Monthly SMS",
+      "Service": "POS Terminal Aggregated Debt SMS",
+      "Status": "OK",
+      "Count": 365,
+      "Period": "Monthly - day 15",
+      "Description": "Checks SMS records created on the 15th day of the current month. SMSId = 17127.",
+      "Duration (s)": 0.03,
+      "Checked At": "2026-12-23 17:23:26"
+    },
+    {
+      "Group": "UFC / PayCore",
+      "Service": "Update Merchant UFC Log - Last 7 Days",
+      "Status": "OK",
+      "Count": 0,
+      "Period": "Last 7 days",
+      "Description": "Errors occurred during updating merchant information in UFC over the last 7 days.",
+      "Duration (s)": 0.01,
+      "Checked At": "2026-12-23 17:23:26"
+    },
+    {
+      "Group": "UFC / PayCore",
+      "Service": "PayCore Operation Log - Last 7 Days",
+      "Status": "OK",
+      "Count": 0,
+      "Period": "Last 7 days",
+      "Description": "Errors occurred during PayCore operations over the last 7 days.",
+      "Duration (s)": 0.03,
+      "Checked At": "2026-12-23 17:23:27"
+    },
+    {
+      "Group": "RS Monitoring",
+      "Service": "RS - Non Cash Payments Monitoring - Current Month",
+      "Status": "OK",
+      "Count": 0,
+      "Period": "Current month",
+      "Description": "Failed transactions sending to RS during the current month.",
+      "Duration (s)": 0.01,
+      "Checked At": "2026-12-23 17:23:27"
+    },
+    {
+      "Group": "RS Monitoring",
+      "Service": "RS - Non Cash Historic Payments Monitoring - Current Month",
+      "Status": "OK",
+      "Count": 0,
+      "Period": "Current month",
+      "Description": "Failed historic payments sending to RS during the current month.",
+      "Duration (s)": 0.01,
+      "Checked At": "2026-12-23 17:23:27"
+    },
+    {
+      "Group": "RS Monitoring",
+      "Service": "RS - Non Cash Terminals Monitoring - Current Month",
+      "Status": "OK",
+      "Count": 0,
+      "Period": "Current month",
+      "Description": "Failed terminals sending to RS during the current month.",
+      "Duration (s)": 0.02,
+      "Checked At": "2026-12-23 17:23:27"
+    }
+  ]
 }
