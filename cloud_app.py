@@ -86,8 +86,8 @@ def show_status():
     with open(STATUS_PATH, "r", encoding="utf-8") as f:
         data = json.load(f)
 
-    last_run = data.get("last_run", "Unknown")
-    items = data.get("items", [])
+    last_run = data.get("last_update", data.get("last_run", "Unknown"))
+    items = data.get("services", data.get("items", []))
     st.caption(f"🟢 **LIVE Snapshot** | Last update from monitor: **{last_run}**")
 
     if not items:
