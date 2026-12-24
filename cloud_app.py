@@ -12,79 +12,316 @@ st.set_page_config(
 APP_DIR = os.path.dirname(os.path.abspath(__file__))
 STATUS_PATH = os.path.join(APP_DIR, "status.json")
 
-ORBS_CSS = """
+
+# ============================================================
+# MODULE MAPPING (SMS, CardModule, UFC, PayCore/Yazara, RS Service)
+# ============================================================
+
+def map_module(group: str, service_name: str) -> str:
+    g = (group or "").strip().lower()
+    s = (service_name or "").strip().lower()
+
+    if "sms" in s or "sms" in g:
+        return "SMS Module"
+    if "ufc" in s or g == "ufc":
+        return "UFC"
+    if "paycore" in s or "yazara" in s or "paycore" in g or "yazara" in g:
+        return "PayCore / Yazara"
+    if "rs" in g or s.startswith("rs "):
+        return "RS Service"
+    if "cardmodule" in g:
+        return "CardModule"
+    return group or "CardModule"
+
+
+# ============================================================
+# DARK MODE MODULAR DASHBOARD CSS & HTML
+# ============================================================
+
+DASHBOARD_CSS = """
 <style>
-@keyframes pulse-red {
-    0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.75); }
-    70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+.stApp {
+    background-color: #0b0e14;
+    color: #e5e7eb;
 }
-.orb-grid {
+
+/* ზედა KPI ბარათები */
+.kpi-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    grid-template-columns: repeat(6, 1fr);
     gap: 12px;
-    margin-top: 10px;
-    margin-bottom: 20px;
+    margin: 10px 0 18px 0;
 }
-.orb-card {
-    background: #1e222a;
-    border: 1px solid #2e3440;
-    border-radius: 12px;
-    padding: 12px 14px;
+
+.kpi-card {
+    background: #141922;
+    border: 1px solid #232a36;
+    border-radius: 10px;
+    padding: 12px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.kpi-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: #9ca3af;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 6px;
 }
-.orb-card.error-card { border-color: #ef4444; background: #2b1a1c; }
-.orb-card.check-card { border-color: #f59e0b; }
-.orb-dot { width: 18px; height: 18px; min-width: 18px; border-radius: 50%; display: inline-block; }
-.orb-OK      { background: #22c55e; box-shadow: 0 0 8px rgba(34, 197, 94, 0.6); }
-.orb-INFO    { background: #3b82f6; box-shadow: 0 0 8px rgba(59, 130, 246, 0.6); }
-.orb-CHECK   { background: #f59e0b; box-shadow: 0 0 8px rgba(245, 158, 11, 0.6); }
-.orb-WARNING { background: #f97316; box-shadow: 0 0 8px rgba(249, 115, 22, 0.6); }
-.orb-ERROR   { background: #ef4444; animation: pulse-red 1.5s infinite; }
-.orb-UNKNOWN { background: #9ca3af; }
-.orb-info { display: flex; flex-direction: column; overflow: hidden; }
-.orb-name { font-size: 13px; font-weight: 600; color: #f3f4f6; line-height: 1.25; }
-.orb-meta { font-size: 11px; color: #9ca3af; margin-top: 3px; }
-.orb-count { font-size: 15px; font-weight: 700; color: #ffffff; margin-left: auto; padding-left: 6px; }
+
+.kpi-value {
+    font-size: 26px;
+    font-weight: 700;
+    color: #f9fafb;
+    line-height: 1.1;
+}
+
+/* 3-სვეტიანი მოდულების ბადე */
+.modules-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.45fr 1fr;
+    gap: 14px;
+    align-items: start;
+    margin-bottom: 18px;
+}
+
+@media (max-width: 1100px) {
+    .kpi-grid { grid-template-columns: repeat(3, 1fr); }
+    .modules-grid { grid-template-columns: 1fr; }
+}
+
+.module-col {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.module-box {
+    background: #141922;
+    border: 1px solid #232a36;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.module-header {
+    background: #19202c;
+    border-bottom: 1px solid #232a36;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.module-title {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: #f3f4f6;
+}
+
+.module-badge {
+    font-size: 11px;
+    font-weight: 600;
+    color: #9ca3af;
+    background: #0f141c;
+    border: 1px solid #2b3342;
+    border-radius: 999px;
+    padding: 2px 8px;
+}
+
+.service-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.service-row {
+    display: grid;
+    grid-template-columns: 1fr auto 88px;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 14px;
+    border-bottom: 1px solid #1d2430;
+}
+
+.service-row:last-child {
+    border-bottom: none;
+}
+
+.service-row.row-ERROR {
+    background: rgba(239, 68, 68, 0.08);
+}
+
+.service-row.row-WARNING {
+    background: rgba(249, 115, 22, 0.06);
+}
+
+.service-row.row-CHECK {
+    background: rgba(245, 158, 11, 0.05);
+}
+
+.service-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.service-name {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #e5e7eb;
+    line-height: 1.25;
+}
+
+.service-period {
+    font-size: 10.5px;
+    color: #6b7280;
+    margin-top: 2px;
+}
+
+.service-count {
+    font-size: 13px;
+    font-weight: 700;
+    color: #f9fafb;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+.status-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    text-transform: uppercase;
+}
+
+.dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+@keyframes pulse-red {
+    0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.75); }
+    70% { box-shadow: 0 0 0 6px rgba(239, 68, 68, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}
+
+.pill-OK      { background: rgba(34, 197, 94, 0.12);  color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.25); }
+.pill-INFO    { background: rgba(59, 130, 246, 0.12); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.25); }
+.pill-CHECK   { background: rgba(245, 158, 11, 0.14); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.30); }
+.pill-WARNING { background: rgba(249, 115, 22, 0.14); color: #fb923c; border: 1px solid rgba(249, 115, 22, 0.30); }
+.pill-ERROR   { background: rgba(239, 68, 68, 0.16);  color: #f87171; border: 1px solid rgba(239, 68, 68, 0.35); }
+.pill-UNKNOWN { background: rgba(156, 163, 175, 0.12); color: #9ca3af; border: 1px solid rgba(156, 163, 175, 0.25); }
+
+.dot-OK      { background: #22c55e; }
+.dot-INFO    { background: #3b82f6; }
+.dot-CHECK   { background: #f59e0b; }
+.dot-WARNING { background: #f97316; }
+.dot-ERROR   { background: #ef4444; animation: pulse-red 1.5s infinite; }
+.dot-UNKNOWN { background: #9ca3af; }
 </style>
 """
 
-def render_orbs_html(df):
+
+def render_kpi_html(df: pd.DataFrame) -> str:
+    items = [
+        ("OK", "OK"),
+        ("INFO", "INFO"),
+        ("CHECK", "CHECK"),
+        ("WARNING", "WARNING"),
+        ("ERROR", "ERROR"),
+        ("UNKNOWN", "UNKNOWN"),
+    ]
     cards = []
-    for _, row in df.iterrows():
-        status = row["Status"]
-        name = row["Service"]
-        group = row["Group"]
-        count = "-" if pd.isna(row["Count"]) else int(row["Count"])
-        card_class = "orb-card"
-        if status == "ERROR":
-            card_class += " error-card"
-        elif status in ("CHECK", "WARNING"):
-            card_class += " check-card"
+    for key, label in items:
+        cnt = int((df["Status"] == key).sum())
         cards.append(
-            f'<div class="{card_class}">'
-            f'  <span class="orb-dot orb-{status}"></span>'
-            f'  <div class="orb-info">'
-            f'    <div class="orb-name">{name}</div>'
-            f'    <div class="orb-meta">{group} • {status}</div>'
-            f'  </div>'
-            f'  <div class="orb-count">{count}</div>'
+            f'<div class="kpi-card">'
+            f'  <div class="kpi-label"><span class="dot dot-{key}"></span>{label}</div>'
+            f'  <div class="kpi-value">{cnt}</div>'
             f'</div>'
         )
-    return f'<div class="orb-grid">{"".join(cards)}</div>'
+    return f'<div class="kpi-grid">{"".join(cards)}</div>'
+
+
+def render_module_box_html(title: str, icon: str, mod_df: pd.DataFrame) -> str:
+    if mod_df.empty:
+        return ""
+    status_priority = {"ERROR": 0, "UNKNOWN": 1, "WARNING": 2, "CHECK": 3, "INFO": 4, "OK": 5}
+    mod_sorted = mod_df.assign(_prio=mod_df["Status"].map(status_priority)).sort_values(
+        by=["_prio", "Service"]
+    ).drop(columns=["_prio"])
+
+    rows = []
+    for _, row in mod_sorted.iterrows():
+        status = row["Status"]
+        name = row["Service"]
+        period = row.get("Period", "-") or "-"
+        count_str = "-" if pd.isna(row["Count"]) else f"{int(row['Count']):,}"
+        rows.append(
+            f'<div class="service-row row-{status}">'
+            f'  <div class="service-info">'
+            f'    <div class="service-name">{name}</div>'
+            f'    <div class="service-period">Period: {period}</div>'
+            f'  </div>'
+            f'  <div class="service-count">{count_str}</div>'
+            f'  <span class="status-pill pill-{status}"><span class="dot dot-{status}"></span>{status}</span>'
+            f'</div>'
+        )
+
+    return (
+        f'<div class="module-box">'
+        f'  <div class="module-header">'
+        f'    <div class="module-title">{icon} {title}</div>'
+        f'    <div class="module-badge">{len(mod_sorted)}</div>'
+        f'  </div>'
+        f'  <div class="service-list">{"".join(rows)}</div>'
+        f'</div>'
+    )
+
+
+def render_modules_html(df: pd.DataFrame) -> str:
+    df_mod = df.copy()
+    df_mod["Module"] = [map_module(g, s) for g, s in zip(df_mod["Group"], df_mod["Service"])]
+
+    sms_html = render_module_box_html("SMS Module", "💬", df_mod[df_mod["Module"] == "SMS Module"])
+    card_html = render_module_box_html("CardModule", "💳", df_mod[df_mod["Module"] == "CardModule"])
+    ufc_html = render_module_box_html("UFC", "🏦", df_mod[df_mod["Module"] == "UFC"])
+    paycore_html = render_module_box_html("PayCore / Yazara", "🏛️", df_mod[df_mod["Module"] == "PayCore / Yazara"])
+    rs_html = render_module_box_html("RS Service (Revenue Service)", "🧾", df_mod[df_mod["Module"] == "RS Service"])
+
+    return (
+        f'<div class="modules-grid">'
+        f'  <div class="module-col">{sms_html}</div>'
+        f'  <div class="module-col">{card_html}</div>'
+        f'  <div class="module-col">{ufc_html}{paycore_html}{rs_html}</div>'
+        f'</div>'
+    )
+
 
 def style_status(val):
     colors = {
-        "OK": "background-color: #d4edda; color: #155724; font-weight: bold;",
-        "INFO": "background-color: #d1ecf1; color: #0c5460; font-weight: bold;",
-        "CHECK": "background-color: #fff3cd; color: #856404; font-weight: bold;",
-        "WARNING": "background-color: #ffe5b4; color: #7c4d00; font-weight: bold;",
-        "ERROR": "background-color: #f8d7da; color: #721c24; font-weight: bold;",
-        "UNKNOWN": "background-color: #e2e3e5; color: #383d41; font-weight: bold;",
+        "OK": "background-color: rgba(34, 197, 94, 0.18); color: #4ade80; font-weight: bold;",
+        "INFO": "background-color: rgba(59, 130, 246, 0.18); color: #60a5fa; font-weight: bold;",
+        "CHECK": "background-color: rgba(245, 158, 11, 0.20); color: #fbbf24; font-weight: bold;",
+        "WARNING": "background-color: rgba(249, 115, 22, 0.20); color: #fb923c; font-weight: bold;",
+        "ERROR": "background-color: rgba(239, 68, 68, 0.22); color: #f87171; font-weight: bold;",
+        "UNKNOWN": "background-color: rgba(156, 163, 175, 0.18); color: #d1d5db; font-weight: bold;",
     }
     return colors.get(val, "")
+
 
 @st.fragment(run_every=15)
 def render_snapshot():
@@ -101,27 +338,3 @@ def render_snapshot():
     st.caption(f"**🟢 LIVE Snapshot** | Last update from monitor: **{last_update}**")
 
     if df.empty:
-        st.info("No monitoring data available yet.")
-        return
-
-    m1, m2, m3, m4, m5, m6 = st.columns(6)
-    m1.metric("🟢 OK", int((df["Status"] == "OK").sum()))
-    m2.metric("🔵 INFO", int((df["Status"] == "INFO").sum()))
-    m3.metric("🟡 CHECK", int((df["Status"] == "CHECK").sum()))
-    m4.metric("🟠 WARNING", int((df["Status"] == "WARNING").sum()))
-    m5.metric("🔴 ERROR", int((df["Status"] == "ERROR").sum()))
-    m6.metric("⚪ UNKNOWN", int((df["Status"] == "UNKNOWN").sum()))
-
-    st.markdown(ORBS_CSS, unsafe_allow_html=True)
-    status_priority = {"ERROR": 0, "UNKNOWN": 1, "WARNING": 2, "CHECK": 3, "INFO": 4, "OK": 5}
-    df_sorted = df.assign(_prio=df["Status"].map(status_priority)).sort_values(
-        by=["_prio", "Group", "Service"]
-    ).drop(columns=["_prio"])
-    st.markdown(render_orbs_html(df_sorted), unsafe_allow_html=True)
-
-    with st.expander("📋 Show detailed table"):
-        styled_df = df_sorted.style.map(style_status, subset=["Status"])
-        st.dataframe(styled_df, width="stretch", hide_index=True, height=500)
-
-st.title("💳 Acquiring POS & ATM — Live Health Monitor")
-render_snapshot()
