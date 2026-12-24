@@ -195,6 +195,12 @@ h1 {
     margin-top: 2px;
 }
 
+.service-secondary {
+    color: #fbbf24;
+    font-weight: 600;
+    margin-left: 6px;
+}
+
 .service-count {
     font-size: 15px;
     font-weight: 700;
@@ -411,11 +417,18 @@ def render_module_box_html(title: str, icon: str, mod_df: pd.DataFrame) -> str:
         name = row["Service"]
         period = row.get("Period", "-") or "-"
         count_str = "-" if pd.isna(row["Count"]) else f"{int(row['Count']):,}"
+
+        sec_html = ""
+        if "Secondary Count" in row and not pd.isna(row["Secondary Count"]):
+            sec_label = row.get("Secondary Label") or "Sub"
+            sec_val = int(row["Secondary Count"])
+            sec_html = f'<span class="service-secondary">• {sec_label}: {sec_val:,}</span>'
+
         rows.append(
             f'<div class="service-row row-{status}">'
             f'  <div class="service-info">'
             f'    <div class="service-name">{name}</div>'
-            f'    <div class="service-period">Period: {period}</div>'
+            f'    <div class="service-period">Period: {period} {sec_html}</div>'
             f'  </div>'
             f'  <div class="service-count">{count_str}</div>'
             f'  <span class="status-pill pill-{status}"><span class="dot dot-{status}"></span>{status}</span>'
