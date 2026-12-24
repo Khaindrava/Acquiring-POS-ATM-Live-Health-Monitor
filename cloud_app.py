@@ -338,3 +338,25 @@ def render_snapshot():
     st.caption(f"**🟢 LIVE Snapshot** | Last update from monitor: **{last_update}**")
 
     if df.empty:
+        st.info("No monitoring data available yet.")
+        return
+
+    st.markdown(DASHBOARD_CSS, unsafe_allow_html=True)
+
+    # ზედა KPI ბარათები
+    st.markdown(render_kpi_html(df), unsafe_allow_html=True)
+
+    # მოდულების 3-სვეტიანი ბადე
+    st.markdown(render_modules_html(df), unsafe_allow_html=True)
+
+    with st.expander("📋 Detailed System Logs & Live SQL Metrics"):
+        status_priority = {"ERROR": 0, "UNKNOWN": 1, "WARNING": 2, "CHECK": 3, "INFO": 4, "OK": 5}
+        df_sorted = df.assign(_prio=df["Status"].map(status_priority)).sort_values(
+            by=["_prio", "Group", "Service"]
+        ).drop(columns=["_prio"])
+        styled_df = df_sorted.style.map(style_status, subset=["Status"])
+        st.dataframe(styled_df, use_container_width=True, hide_index=True, height=500)
+
+
+st.title("💳 Acquiring POS & ATM — Live Health Monitor")
+render_snapshot()
