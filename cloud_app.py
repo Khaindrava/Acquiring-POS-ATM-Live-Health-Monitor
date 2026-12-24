@@ -47,6 +47,25 @@ DASHBOARD_CSS = """
     color: #e5e7eb;
 }
 
+/* ზედა ცარიელი სივრცის მოშორება და სათაურის ზემოთ აწევა */
+.block-container {
+    padding-top: 1.0rem !important;
+    padding-bottom: 1rem !important;
+}
+
+header[data-testid="stHeader"] {
+    background: transparent !important;
+    height: 2.0rem !important;
+}
+
+h1 {
+    margin-top: -0.6rem !important;
+    padding-top: 0 !important;
+    margin-bottom: 0.8rem !important;
+    font-size: 2.1rem !important;
+    text-align: center !important;
+}
+
 /* ზედა KPI ბარათები */
 .kpi-grid {
     display: grid;
@@ -63,6 +82,7 @@ DASHBOARD_CSS = """
     display: flex;
     flex-direction: column;
     gap: 4px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .kpi-label {
@@ -108,6 +128,7 @@ DASHBOARD_CSS = """
     border: 1px solid #232a36;
     border-radius: 12px;
     overflow: hidden;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .module-header {
@@ -153,18 +174,6 @@ DASHBOARD_CSS = """
 
 .service-row:last-child {
     border-bottom: none;
-}
-
-.service-row.row-ERROR {
-    background: rgba(239, 68, 68, 0.08);
-}
-
-.service-row.row-WARNING {
-    background: rgba(249, 115, 22, 0.06);
-}
-
-.service-row.row-CHECK {
-    background: rgba(245, 158, 11, 0.05);
 }
 
 .service-info {
@@ -214,11 +223,130 @@ DASHBOARD_CSS = """
     display: inline-block;
 }
 
-@keyframes pulse-red {
-    0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.75); }
-    70% { box-shadow: 0 0 0 6px rgba(239, 68, 68, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+/* ===== ანიმაციები: ბურთულები ===== */
+@keyframes pulse-amber {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.75);
+        transform: scale(1);
+    }
+    50% {
+        box-shadow: 0 0 0 7px rgba(245, 158, 11, 0);
+        transform: scale(1.22);
+    }
 }
+
+@keyframes pulse-orange {
+    0%   { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.8); transform: scale(1); }
+    70%  { box-shadow: 0 0 0 8px rgba(249, 115, 22, 0); transform: scale(1.2); }
+    100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0);   transform: scale(1); }
+}
+
+@keyframes pulse-red {
+    0%   { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.9); transform: scale(1); }
+    70%  { box-shadow: 0 0 0 9px rgba(239, 68, 68, 0); transform: scale(1.28); }
+    100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);   transform: scale(1); }
+}
+
+/* ===== ანიმაციები: სერვისის სტრიქონები ===== */
+@keyframes glow-row-check {
+    0%, 100% {
+        background: rgba(245, 158, 11, 0.05);
+        box-shadow: inset 3px 0 0 #f59e0b;
+    }
+    50% {
+        background: rgba(245, 158, 11, 0.14);
+        box-shadow: inset 4px 0 12px rgba(245, 158, 11, 0.35);
+    }
+}
+
+@keyframes glow-row-warning {
+    0%, 100% {
+        background: rgba(249, 115, 22, 0.06);
+        box-shadow: inset 3px 0 0 #f97316;
+    }
+    50% {
+        background: rgba(249, 115, 22, 0.16);
+        box-shadow: inset 4px 0 14px rgba(249, 115, 22, 0.42);
+    }
+}
+
+@keyframes glow-row-error {
+    0%, 100% {
+        background: rgba(239, 68, 68, 0.08);
+        box-shadow: inset 4px 0 0 #ef4444;
+    }
+    50% {
+        background: rgba(239, 68, 68, 0.22);
+        box-shadow: inset 5px 0 18px rgba(239, 68, 68, 0.55);
+    }
+}
+
+/* ===== ანიმაციები: KPI ბარათები და მოდულის ბოქსები ===== */
+@keyframes breathe-check {
+    0%, 100% {
+        border-color: rgba(245, 158, 11, 0.35);
+        box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.08);
+        transform: scale(1);
+    }
+    50% {
+        border-color: rgba(245, 158, 11, 0.8);
+        box-shadow: 0 0 16px 1px rgba(245, 158, 11, 0.22);
+        transform: scale(1.02);
+    }
+}
+
+@keyframes breathe-warning {
+    0%, 100% {
+        border-color: rgba(249, 115, 22, 0.4);
+        box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.12);
+        transform: scale(1);
+    }
+    50% {
+        border-color: rgba(249, 115, 22, 0.9);
+        box-shadow: 0 0 18px 2px rgba(249, 115, 22, 0.28);
+        transform: scale(1.025);
+    }
+}
+
+@keyframes breathe-error {
+    0%, 100% {
+        border-color: rgba(239, 68, 68, 0.45);
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.15);
+        transform: scale(1);
+    }
+    50% {
+        border-color: rgba(239, 68, 68, 1);
+        box-shadow: 0 0 22px 3px rgba(239, 68, 68, 0.35);
+        transform: scale(1.03);
+    }
+}
+
+@keyframes border-glow-check {
+    0%, 100% { border-color: #232a36; box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+    50%      { border-color: rgba(245, 158, 11, 0.65); box-shadow: 0 0 14px rgba(245, 158, 11, 0.16); }
+}
+
+@keyframes border-glow-warning {
+    0%, 100% { border-color: #232a36; box-shadow: 0 0 0 0 rgba(249, 115, 22, 0); }
+    50%      { border-color: rgba(249, 115, 22, 0.75); box-shadow: 0 0 16px rgba(249, 115, 22, 0.22); }
+}
+
+@keyframes border-glow-error {
+    0%, 100% { border-color: #232a36; box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+    50%      { border-color: rgba(239, 68, 68, 0.9); box-shadow: 0 0 20px rgba(239, 68, 68, 0.28); }
+}
+
+.kpi-alert-CHECK   { animation: breathe-check 2.6s infinite ease-in-out; }
+.kpi-alert-WARNING { animation: breathe-warning 2.0s infinite ease-in-out; }
+.kpi-alert-ERROR   { animation: breathe-error 1.3s infinite ease-in-out; }
+
+.module-box.mod-alert-CHECK   { animation: border-glow-check 2.8s infinite ease-in-out; }
+.module-box.mod-alert-WARNING { animation: border-glow-warning 2.1s infinite ease-in-out; }
+.module-box.mod-alert-ERROR   { animation: border-glow-error 1.4s infinite ease-in-out; }
+
+.service-row.row-CHECK   { animation: glow-row-check 2.6s infinite ease-in-out; }
+.service-row.row-WARNING { animation: glow-row-warning 2.0s infinite ease-in-out; }
+.service-row.row-ERROR   { animation: glow-row-error 1.3s infinite ease-in-out; }
 
 .pill-OK      { background: rgba(34, 197, 94, 0.12);  color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.25); }
 .pill-INFO    { background: rgba(59, 130, 246, 0.12); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.25); }
@@ -229,9 +357,9 @@ DASHBOARD_CSS = """
 
 .dot-OK      { background: #22c55e; }
 .dot-INFO    { background: #3b82f6; }
-.dot-CHECK   { background: #f59e0b; }
-.dot-WARNING { background: #f97316; }
-.dot-ERROR   { background: #ef4444; animation: pulse-red 1.5s infinite; }
+.dot-CHECK   { background: #f59e0b; animation: pulse-amber 2.2s infinite ease-in-out; }
+.dot-WARNING { background: #f97316; animation: pulse-orange 1.8s infinite ease-in-out; }
+.dot-ERROR   { background: #ef4444; animation: pulse-red 1.2s infinite ease-in-out; }
 .dot-UNKNOWN { background: #9ca3af; }
 </style>
 """
@@ -249,8 +377,9 @@ def render_kpi_html(df: pd.DataFrame) -> str:
     cards = []
     for key, label in items:
         cnt = int((df["Status"] == key).sum())
+        alert_cls = f" kpi-alert-{key}" if (key in ("CHECK", "WARNING", "ERROR") and cnt > 0) else ""
         cards.append(
-            f'<div class="kpi-card">'
+            f'<div class="kpi-card{alert_cls}">'
             f'  <div class="kpi-label"><span class="dot dot-{key}"></span>{label}</div>'
             f'  <div class="kpi-value">{cnt}</div>'
             f'</div>'
@@ -265,6 +394,16 @@ def render_module_box_html(title: str, icon: str, mod_df: pd.DataFrame) -> str:
     mod_sorted = mod_df.assign(_prio=mod_df["Status"].map(status_priority)).sort_values(
         by=["_prio", "Service"]
     ).drop(columns=["_prio"])
+
+    statuses_in_mod = set(mod_sorted["Status"].tolist())
+    if "ERROR" in statuses_in_mod:
+        mod_alert_cls = " mod-alert-ERROR"
+    elif "WARNING" in statuses_in_mod:
+        mod_alert_cls = " mod-alert-WARNING"
+    elif "CHECK" in statuses_in_mod:
+        mod_alert_cls = " mod-alert-CHECK"
+    else:
+        mod_alert_cls = ""
 
     rows = []
     for _, row in mod_sorted.iterrows():
@@ -284,7 +423,7 @@ def render_module_box_html(title: str, icon: str, mod_df: pd.DataFrame) -> str:
         )
 
     return (
-        f'<div class="module-box">'
+        f'<div class="module-box{mod_alert_cls}">'
         f'  <div class="module-header">'
         f'    <div class="module-title">{icon} {title}</div>'
         f'    <div class="module-badge">{len(mod_sorted)}</div>'
@@ -344,8 +483,6 @@ def render_snapshot():
         st.info("No monitoring data available yet.")
         return
 
-    st.markdown(DASHBOARD_CSS, unsafe_allow_html=True)
-
     # ზედა KPI ბარათები
     st.markdown(render_kpi_html(df), unsafe_allow_html=True)
 
@@ -361,5 +498,6 @@ def render_snapshot():
         st.dataframe(styled_df, use_container_width=True, hide_index=True, height=500)
 
 
+st.markdown(DASHBOARD_CSS, unsafe_allow_html=True)
 st.title("💳 Acquiring POS & ATM — Live Health Monitor")
 render_snapshot()
