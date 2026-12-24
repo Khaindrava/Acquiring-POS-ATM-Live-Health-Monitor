@@ -1,15 +1,15 @@
 {
-  "last_update": "2026-12-24 18:00:23",
+  "last_update": "2026-12-24 18:19:52",
   "services": [
     {
       "Group": "CardModule",
       "Service": "POS Notifications Requests - Current Day",
       "Status": "INFO",
-      "Count": 7639,
+      "Count": 7987,
       "Period": "Current day",
       "Description": "Informational metric showing the total POS notification requests received during the current day. No alert threshold.",
-      "Duration (s)": 0.03,
-      "Checked At": "2026-12-24 17:57:57"
+      "Duration (s)": 0.22,
+      "Checked At": "2026-12-24 18:17:01"
     },
     {
       "Group": "CardModule",
@@ -18,18 +18,18 @@
       "Count": 70083,
       "Period": "Last 7 full days",
       "Description": "WARNING if total POS notification requests during the last 7 full calendar days are below 49000 (7 * 7000). Otherwise OK.",
-      "Duration (s)": 0.07,
-      "Checked At": "2026-12-24 17:57:57"
+      "Duration (s)": 0.2,
+      "Checked At": "2026-12-24 18:17:01"
     },
     {
       "Group": "CardModule",
       "Service": "POS Close Day Notifications Requests - Current Day",
       "Status": "INFO",
-      "Count": 811,
+      "Count": 832,
       "Period": "Current day",
       "Description": "Informational metric showing the total POS close day notification requests received during the current day. No alert threshold.",
-      "Duration (s)": 0.02,
-      "Checked At": "2026-12-24 17:57:57"
+      "Duration (s)": 0.2,
+      "Checked At": "2026-12-24 18:17:02"
     },
     {
       "Group": "CardModule",
@@ -38,18 +38,18 @@
       "Count": 10623,
       "Period": "Last 7 full days",
       "Description": "WARNING if total POS close day notification requests during the last 7 full calendar days are below 7000. Otherwise OK.",
-      "Duration (s)": 0.02,
-      "Checked At": "2026-12-24 17:57:57"
+      "Duration (s)": 0.08,
+      "Checked At": "2026-12-24 18:17:02"
     },
     {
       "Group": "CardModule",
       "Service": "POS Close Day Notifications Errors - Current Day",
       "Status": "CHECK",
-      "Count": 15,
+      "Count": 16,
       "Period": "Current day",
       "Description": "POS close day notification errors for the current day.",
-      "Duration (s)": 0.01,
-      "Checked At": "2026-12-24 17:57:57"
+      "Duration (s)": 2.12,
+      "Checked At": "2026-12-24 18:17:02"
     },
     {
       "Group": "CardModule",
@@ -58,8 +58,8 @@
       "Count": 0,
       "Period": "Last 7 days",
       "Description": "Duplicate POS transactions detected in the last 7 days.",
-      "Duration (s)": 0.83,
-      "Checked At": "2026-12-24 17:57:57"
+      "Duration (s)": 4.82,
+      "Checked At": "2026-12-24 18:17:04"
     },
     {
       "Group": "CardModule",
@@ -68,8 +68,8 @@
       "Count": 5,
       "Period": "Last 7 days",
       "Description": "Duplicate POS notifications detected in the last 7 days.",
-      "Duration (s)": 0.03,
-      "Checked At": "2026-12-24 17:57:58"
+      "Duration (s)": 0.45,
+      "Checked At": "2026-12-24 18:17:09"
     },
     {
       "Group": "CardModule",
@@ -78,8 +78,8 @@
       "Count": 0,
       "Period": "Last 7 days",
       "Description": "Duplicate ATM transactions detected in the last 7 days.",
-      "Duration (s)": 0.02,
-      "Checked At": "2026-12-24 17:57:58"
+      "Duration (s)": 0.08,
+      "Checked At": "2026-12-24 18:17:09"
     },
     {
       "Group": "CardModule",
@@ -88,8 +88,8 @@
       "Count": 0,
       "Period": "Current date",
       "Description": "POS transactions with transfers duplicated on the current date.",
-      "Duration (s)": 2.74,
-      "Checked At": "2026-12-24 17:57:58"
+      "Duration (s)": 7.52,
+      "Checked At": "2026-12-24 18:17:09"
     },
     {
       "Group": "CardModule",
@@ -98,8 +98,8 @@
       "Count": 0,
       "Period": "Current day",
       "Description": "Failed POS notifications with ProcessState = 2 in current and archived tables for the current day.",
-      "Duration (s)": 0.14,
-      "Checked At": "2026-12-24 17:58:01"
+      "Duration (s)": 0.63,
+      "Checked At": "2026-12-24 18:17:17"
     },
     {
       "Group": "CardModule",
@@ -108,8 +108,8 @@
       "Count": 165,
       "Period": "Current month",
       "Description": "Failed POS notifications with ProcessState = 2 in current and archived tables for the current month.",
-      "Duration (s)": 0.64,
-      "Checked At": "2026-12-24 17:58:01"
+      "Duration (s)": 6.5,
+      "Checked At": "2026-12-24 18:17:17"
     },
     {
       "Group": "CardModule",
@@ -118,8 +118,8 @@
       "Count": 1,
       "Period": "Current day",
       "Description": "MPCS failed POS transactions for the current day.",
-      "Duration (s)": 0.19,
-      "Checked At": "2026-12-24 17:58:02"
+      "Duration (s)": 3.44,
+      "Checked At": "2026-12-24 18:17:24"
     },
     {
       "Group": "CardModule",
@@ -128,8 +128,8 @@
       "Count": 7,
       "Period": "Current month",
       "Description": "MPCS failed POS transactions for the current month.",
-      "Duration (s)": 0.82,
-      "Checked At": "2026-12-24 17:58:02"
+      "Duration (s)": 5.89,
+      "Checked At": "2026-12-24 18:17:27"
     },
     {
       "Group": "CardModule",
@@ -138,8 +138,8 @@
       "Count": 0,
       "Period": "Current day",
       "Description": "MPCS failed ATM transactions for the current day.",
-      "Duration (s)": 0.01,
-      "Checked At": "2026-12-24 17:58:03"
+      "Duration (s)": 0.12,
+      "Checked At": "2026-12-24 18:17:33"
     },
     {
       "Group": "CardModule",
@@ -148,28 +148,28 @@
       "Count": 1,
       "Period": "Current month",
       "Description": "MPCS failed ATM transactions for the current month.",
-      "Duration (s)": 0.03,
-      "Checked At": "2026-12-24 17:58:03"
+      "Duration (s)": 0.24,
+      "Checked At": "2026-12-24 18:17:33"
     },
     {
       "Group": "CardModule",
       "Service": "Failed POS Transfers Not Found - Daily",
       "Status": "CHECK",
-      "Count": 14,
+      "Count": 15,
       "Period": "Current day",
       "Description": "Failed POS transfers not found in CredoBnk.card.Transfers with matching TransUniqCode and TransferTypeId.",
-      "Duration (s)": 59.5,
-      "Checked At": "2026-12-24 17:58:03"
+      "Duration (s)": 79.17,
+      "Checked At": "2026-12-24 18:17:34"
     },
     {
       "Group": "CardModule",
       "Service": "Failed POS Transfers Not Found - Monthly",
       "Status": "CHECK",
-      "Count": 549,
+      "Count": 550,
       "Period": "Current month",
       "Description": "Failed POS transfers not found in CredoBnk.card.Transfers with matching TransUniqCode and TransferTypeId.",
-      "Duration (s)": 60.12,
-      "Checked At": "2026-12-24 17:59:02"
+      "Duration (s)": 45.41,
+      "Checked At": "2026-12-24 18:18:53"
     },
     {
       "Group": "CardModule",
@@ -178,8 +178,8 @@
       "Count": 0,
       "Period": "Current day",
       "Description": "Failed merchant SMS attempts during the current day (DateCreated adjusted by -1 hour for sending time). Counts only records where the person has an active mobile SMS contact (ContactTypeId = 29792).",
-      "Duration (s)": 0.43,
-      "Checked At": "2026-12-24 18:00:02"
+      "Duration (s)": 0.74,
+      "Checked At": "2026-12-24 18:19:38"
     },
     {
       "Group": "CardModule",
@@ -188,8 +188,8 @@
       "Count": 24,
       "Period": "Current month",
       "Description": "Failed merchant SMS attempts during the current month (DateCreated adjusted by -1 hour for sending time). Counts only records where the person has an active mobile SMS contact (ContactTypeId = 29792).",
-      "Duration (s)": 5.4,
-      "Checked At": "2026-12-24 18:00:03"
+      "Duration (s)": 2.15,
+      "Checked At": "2026-12-24 18:19:39"
     },
     {
       "Group": "Monthly SMS",
@@ -198,8 +198,8 @@
       "Count": 309,
       "Period": "Monthly - day 5",
       "Description": "Checks SMS records created on the 5th day of the current month. SMSId = 10081.",
-      "Duration (s)": 12.45,
-      "Checked At": "2026-12-24 18:00:08"
+      "Duration (s)": 0.07,
+      "Checked At": "2026-12-24 18:19:41"
     },
     {
       "Group": "Monthly SMS",
@@ -208,8 +208,8 @@
       "Count": 365,
       "Period": "Monthly - day 15",
       "Description": "Checks SMS records created on the 15th day of the current month. SMSId = 17127.",
-      "Duration (s)": 0.02,
-      "Checked At": "2026-12-24 18:00:20"
+      "Duration (s)": 0.08,
+      "Checked At": "2026-12-24 18:19:41"
     },
     {
       "Group": "UFC / PayCore",
@@ -218,8 +218,8 @@
       "Count": 0,
       "Period": "Last 7 days",
       "Description": "Errors occurred during updating merchant information in UFC over the last 7 days.",
-      "Duration (s)": 0.02,
-      "Checked At": "2026-12-24 18:00:21"
+      "Duration (s)": 0.24,
+      "Checked At": "2026-12-24 18:19:41"
     },
     {
       "Group": "UFC / PayCore",
@@ -228,8 +228,8 @@
       "Count": 0,
       "Period": "Last 7 days",
       "Description": "Errors occurred during PayCore operations over the last 7 days.",
-      "Duration (s)": 2.48,
-      "Checked At": "2026-12-24 18:00:21"
+      "Duration (s)": 0.47,
+      "Checked At": "2026-12-24 18:19:42"
     },
     {
       "Group": "RS Monitoring",
@@ -238,8 +238,8 @@
       "Count": 0,
       "Period": "Current month",
       "Description": "Failed transactions sending to RS during the current month.",
-      "Duration (s)": 0.01,
-      "Checked At": "2026-12-24 18:00:23"
+      "Duration (s)": 0.08,
+      "Checked At": "2026-12-24 18:19:42"
     },
     {
       "Group": "RS Monitoring",
@@ -248,8 +248,8 @@
       "Count": 0,
       "Period": "Current month",
       "Description": "Failed historic payments sending to RS during the current month.",
-      "Duration (s)": 0.09,
-      "Checked At": "2026-12-24 18:00:23"
+      "Duration (s)": 0.04,
+      "Checked At": "2026-12-24 18:19:42"
     },
     {
       "Group": "RS Monitoring",
@@ -258,8 +258,88 @@
       "Count": 0,
       "Period": "Current month",
       "Description": "Failed terminals sending to RS during the current month.",
-      "Duration (s)": 0.18,
-      "Checked At": "2026-12-24 18:00:23"
+      "Duration (s)": 0.07,
+      "Checked At": "2026-12-24 18:19:42"
+    },
+    {
+      "Group": "CSS",
+      "Service": "Pos Operations Sent Mails Monitoring - Last 7 Days",
+      "Status": "INFO",
+      "Count": 679,
+      "Period": "Last 7 Days",
+      "Description": "Total number of sent POS operation emails during the last 7 days.",
+      "Duration (s)": 0.22,
+      "Checked At": "2026-12-24 18:19:42"
+    },
+    {
+      "Group": "CSS",
+      "Service": "Pos UFileAggregator Monitoring - Current Month",
+      "Status": "INFO",
+      "Count": 77,
+      "Period": "Current Month",
+      "Description": "Total number of records created in UFileAggregator during the current month.",
+      "Duration (s)": 0.04,
+      "Checked At": "2026-12-24 18:19:42"
+    },
+    {
+      "Group": "CSS",
+      "Service": "Preauthorization SMS Activation",
+      "Status": "INFO",
+      "Count": 0,
+      "Period": "Current Month",
+      "Description": "Count of preauthorization activation SMS records from BatchLive and Batch.",
+      "Duration (s)": 0.02,
+      "Checked At": "2026-12-24 18:19:42"
+    },
+    {
+      "Group": "CSS",
+      "Service": "Preauthorization SMS Deactivation",
+      "Status": "INFO",
+      "Count": 0,
+      "Period": "Current Month",
+      "Description": "Count of preauthorization deactivation SMS records from BatchLive and Batch.",
+      "Duration (s)": 0.04,
+      "Checked At": "2026-12-24 18:19:42"
+    },
+    {
+      "Group": "CSS",
+      "Service": "Instant Settlement SMS Activation",
+      "Status": "INFO",
+      "Count": 105,
+      "Period": "Current Month",
+      "Description": "Count of instant settlement activation SMS records from BatchLive and Batch during the current month.",
+      "Duration (s)": 0.05,
+      "Checked At": "2026-12-24 18:19:42"
+    },
+    {
+      "Group": "CSS",
+      "Service": "Instant Settlement SMS Deactivation",
+      "Status": "INFO",
+      "Count": 3,
+      "Period": "Current Month",
+      "Description": "Count of instant settlement deactivation SMS records from BatchLive and Batch during the current month.",
+      "Duration (s)": 0.05,
+      "Checked At": "2026-12-24 18:19:43"
+    },
+    {
+      "Group": "CSS",
+      "Service": "Mycredo Terminal SMS - Current Month",
+      "Status": "INFO",
+      "Count": 520,
+      "Period": "Current Month",
+      "Description": "Total number of Mycredo Terminal SMS records (SMSId = 9218) from BatchLive and Batch during the current month.",
+      "Duration (s)": 0.1,
+      "Checked At": "2026-12-24 18:19:43"
+    },
+    {
+      "Group": "CSS",
+      "Service": "Automatic Reports Enabled & Without Active Email - Current Month",
+      "Status": "INFO",
+      "Count": 17,
+      "Period": "Last 1 Month",
+      "Description": "Count of active POS terminals with automatic reports enabled, deleted email, no active email, and at least one transaction during the last month.",
+      "Duration (s)": 9.45,
+      "Checked At": "2026-12-24 18:19:43"
     }
   ]
 }
