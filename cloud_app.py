@@ -57,14 +57,14 @@ DASHBOARD_CSS = """
     background: #141922;
     border: 1px solid #232a36;
     border-radius: 10px;
-    padding: 12px 16px;
+    padding: 14px 16px;
     display: flex;
     flex-direction: column;
     gap: 4px;
 }
 
 .kpi-label {
-    font-size: 11px;
+    font-size: 12.5px;
     font-weight: 600;
     color: #9ca3af;
     text-transform: uppercase;
@@ -75,7 +75,7 @@ DASHBOARD_CSS = """
 }
 
 .kpi-value {
-    font-size: 26px;
+    font-size: 30px;
     font-weight: 700;
     color: #f9fafb;
     line-height: 1.1;
@@ -111,14 +111,14 @@ DASHBOARD_CSS = """
 .module-header {
     background: #19202c;
     border-bottom: 1px solid #232a36;
-    padding: 10px 14px;
+    padding: 11px 14px;
     display: flex;
     align-items: center;
     justify-content: space-between;
 }
 
 .module-title {
-    font-size: 12px;
+    font-size: 13.5px;
     font-weight: 700;
     letter-spacing: 0.6px;
     text-transform: uppercase;
@@ -126,13 +126,13 @@ DASHBOARD_CSS = """
 }
 
 .module-badge {
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 600;
     color: #9ca3af;
     background: #0f141c;
     border: 1px solid #2b3342;
     border-radius: 999px;
-    padding: 2px 8px;
+    padding: 2px 9px;
 }
 
 .service-list {
@@ -142,10 +142,10 @@ DASHBOARD_CSS = """
 
 .service-row {
     display: grid;
-    grid-template-columns: 1fr auto 88px;
+    grid-template-columns: 1fr auto 98px;
     align-items: center;
     gap: 10px;
-    padding: 9px 14px;
+    padding: 10px 14px;
     border-bottom: 1px solid #1d2430;
 }
 
@@ -172,20 +172,20 @@ DASHBOARD_CSS = """
 }
 
 .service-name {
-    font-size: 12.5px;
+    font-size: 14px;
     font-weight: 600;
     color: #e5e7eb;
-    line-height: 1.25;
+    line-height: 1.3;
 }
 
 .service-period {
-    font-size: 10.5px;
+    font-size: 12px;
     color: #6b7280;
     margin-top: 2px;
 }
 
 .service-count {
-    font-size: 13px;
+    font-size: 15px;
     font-weight: 700;
     color: #f9fafb;
     font-variant-numeric: tabular-nums;
@@ -197,17 +197,17 @@ DASHBOARD_CSS = """
     align-items: center;
     justify-content: center;
     gap: 6px;
-    font-size: 10.5px;
+    font-size: 11.5px;
     font-weight: 700;
     letter-spacing: 0.4px;
-    padding: 3px 8px;
+    padding: 4px 9px;
     border-radius: 999px;
     text-transform: uppercase;
 }
 
 .dot {
-    width: 7px;
-    height: 7px;
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
     display: inline-block;
 }
