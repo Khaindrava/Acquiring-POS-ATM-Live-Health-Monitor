@@ -14,13 +14,15 @@ STATUS_PATH = os.path.join(APP_DIR, "status.json")
 
 
 # ============================================================
-# MODULE MAPPING (SMS, CardModule, UFC, PayCore/Yazara, RS Service)
+# MODULE MAPPING (SMS, CSS, CardModule, UFC, PayCore/Yazara, RS Service)
 # ============================================================
 
 def map_module(group: str, service_name: str) -> str:
     g = (group or "").strip().lower()
     s = (service_name or "").strip().lower()
 
+    if g == "css":
+        return "CSS"
     if "sms" in s or "sms" in g:
         return "SMS Module"
     if "ufc" in s or g == "ufc":
@@ -297,6 +299,7 @@ def render_modules_html(df: pd.DataFrame) -> str:
     df_mod["Module"] = [map_module(g, s) for g, s in zip(df_mod["Group"], df_mod["Service"])]
 
     sms_html = render_module_box_html("SMS Module", "💬", df_mod[df_mod["Module"] == "SMS Module"])
+    css_html = render_module_box_html("CSS", "⚙️", df_mod[df_mod["Module"] == "CSS"])
     card_html = render_module_box_html("CardModule", "💳", df_mod[df_mod["Module"] == "CardModule"])
     ufc_html = render_module_box_html("UFC", "🏦", df_mod[df_mod["Module"] == "UFC"])
     paycore_html = render_module_box_html("PayCore / Yazara", "🏛️", df_mod[df_mod["Module"] == "PayCore / Yazara"])
@@ -304,7 +307,7 @@ def render_modules_html(df: pd.DataFrame) -> str:
 
     return (
         f'<div class="modules-grid">'
-        f'  <div class="module-col">{sms_html}</div>'
+        f'  <div class="module-col">{sms_html}{css_html}</div>'
         f'  <div class="module-col">{card_html}</div>'
         f'  <div class="module-col">{ufc_html}{paycore_html}{rs_html}</div>'
         f'</div>'
